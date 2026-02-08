@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra App</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+
+body{
+  background:#000;
+  color:#fff;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* APP */
+.app{
+  max-width:420px;
+  height:100vh;
+  margin:auto;
+  background:#0b0b0b;
+  display:flex;
+  flex-direction:column;
+}
+
+/* HEADER */
+.header{
+  padding:22px;
+  font-size:20px;
+  font-weight:600;
+  border-bottom:1px solid #1c1c1c;
+}
+
+/* VIEWS */
+.view{
+  flex:1;
+  padding:24px;
+  display:none;
+  animation:fade .4s ease;
+}
+
+.view.active{display:block}
+
+/* CARD */
+.card{
+  background:#151515;
+  border-radius:20px;
+  padding:20px;
+  margin-bottom:20px;
+}
+
+.card h2{
+  font-size:18px;
+  margin-bottom:10px;
+}
+
+.card p{
+  font-size:15px;
+  line-height:1.6;
+  color:#cfcfcf;
+}
+
+/* BUTTON */
+.btn{
+  margin-top:16px;
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  background:#fff;
+  color:#000;
+  font-weight:600;
+}
+
+/* NAV */
+.nav{
+  display:flex;
+  justify-content:space-around;
+  border-top:1px solid #1c1c1c;
+  padding:12px 0;
+}
+
+.nav button{
+  background:none;
+  border:none;
+  color:#777;
+  font-size:14px;
+}
+
+.nav button.active{color:#fff}
+
+/* ANIM */
+@keyframes fade{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- HEADER CON SU NOMBRE -->
+  <div class="header">Ashley 💗</div>
+
+  <!-- HOME -->
+  <div class="view active" id="home">
+    <div class="card">
+      <h2>Hola</h2>
+      <p>
+        Esta app es solo tuya.  
+        Cada toque es un recuerdo.
+      </p>
+      <button class="btn" onclick="vibrar()">Sentir 💓</button>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <div class="view" id="story">
+    <div class="card">
+      <h2>Nuestra historia</h2>
+      <p>
+        Empezó simple.<br>
+        Y se volvió importante.
+      </p>
+    </div>
+  </div>
+
+  <!-- VOZ -->
+  <div class="view" id="voice">
+    <div class="card">
+      <h2>Mi voz para ti</h2>
+      <audio id="voz" controls>
+        <source src="voz.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav">
+    <button class="active" onclick="show('home',this)">Inicio</button>
+    <button onclick="show('story',this)">Historia</button>
+    <button onclick="show('voice',this)">Voz</button>
+  </div>
+
+</div>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+
+  vibrar();
+}
+
+// VIBRACIÓN
+function vibrar(){
+  if(navigator.vibrate){
+    navigator.vibrate([80,40,80]);
+  }
+}
+
+// SERVICE WORKER
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
